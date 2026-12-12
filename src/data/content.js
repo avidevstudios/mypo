@@ -1,62 +1,88 @@
 export const profile = {
   name: "Vanessa",
-  role: "FULL-STACK SOFTWARE ENGINEER",
-  heroTagline:
-    "I build scalable web applications with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
-  email: "aviwebstudios@gmail.com",
+  label: "Software Engineer · Founder, Avidevstudios",
+  headline: ["I design, build", "and ship software."],
+  intro:
+    "Full-stack web apps, mobile-ready products and smart contracts, from the first sketch to production.",
+  email: "avidevstudios@gmail.com",
   resumeUrl: "/resume.pdf",
+  studioUrl: "https://avidevstudios.com",
   socials: [
-    { label: "Email", href: "mailto:aviwebstudios@gmail.com" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/vanessa-awo" },
-    { label: "GitHub", href: "https://github.com/aviwebstudios-stack" },
-    { label: "Twitter", href: "https://x.com/aviwebstudios" },
+    { label: "Email", href: "mailto:avidevstudios@gmail.com" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/avidevstudios" },
+    { label: "GitHub", href: "https://github.com/avidevstudios" },
+    { label: "X", href: "https://x.com/avidevstudios" },
+  ],
+  footerLinks: [
+    { label: "Email", href: "mailto:avidevstudios@gmail.com" },
+    { label: "GitHub", href: "https://github.com/avidevstudios" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/avidevstudios" },
+    { label: "X", href: "https://x.com/avidevstudios" },
+    { label: "dev.to", href: "https://dev.to/avidevstudios" },
   ],
 };
 
 //PROJECTS//
+// summary: the one line shown on cards. description: the longer line on the details page.
+// links: shown on cards and the details page, in order.
 export const projects = [
   {
-    id: "fway-shipping",
-    title: "Fway Shipping",
-    stack: ["React", "Node.js", "Express", "MySQL"],
-    description:
-      "Built a production-ready courier tracking platform that lets customers monitor shipments in real time while giving administrators full control over order management.",
-    links: [{ label: "Visit Site", href: "https://fwayshipping.com/" }],
-    href: "https://fwayshipping.com/",
-    image: "/images/fway-shipping.png",
+    id: "bitkorra",
+    featured: true,
+    title: "BitKorra",
+    summary: "A self-custody crypto wallet with on-chain escrow, swaps and creator payments.",
+    description: "A self-custody crypto wallet with on-chain escrow, swaps and creator payments.",
+    stack: ["Next.js", "TypeScript", "Solidity", "Rust"],
+    links: [
+      { label: "Live demo", href: "https://bitkorra.vercel.app" },
+      { label: "GitHub", href: "https://github.com/avidevstudios/beryl-app" },
+      { label: "Contracts", href: "https://github.com/avidevstudios/bitkorra-contracts" },
+    ],
+    // Promo video: paste a YouTube or Vimeo link, or a direct .mp4 URL here.
+    // The video section only appears once this is set.
+    video: "",
+    image: "/images/bitkorra-wallet.webp",
     gallery: [
-      "/images/fway-tracking.png",
-      "/images/fway-dashboard.png",
-      "/images/fway-order-details.png",
+      "/images/bitkorra-swap.webp",
+      "/images/bitkorra-p2p.webp",
+      "/images/bitkorra-names.webp",
     ],
+    phoneGallery: true,
     overview:
-      "Fway Shipping needed a way for customers to track courier orders without calling in for updates, and for staff to manage shipment status without juggling spreadsheets. The platform gives customers a live lookup by order ID and gives the business a simple way to push status changes as packages move. It's built for a real shipping company handling day-to-day deliveries, so reliability mattered more than flashy features.",
+      "BitKorra is a wallet where the keys stay in your browser. One 12-word recovery phrase covers ETH and USDC on Sepolia, SOL on devnet and BTC on signet. You can send, swap, tip creators, buy paid posts and trade with other people for naira through an on-chain escrow. It runs on test networks only, and the contracts are not audited yet.",
     features: [
-      "Live order tracking by ID",
-      "Real-time status updates",
-      "Admin order management panel",
-      "Customer-facing lookup page",
-      "MySQL-backed order history",
+      "Send, swap, tip creators, buy paid posts, and trade with other people for naira through an on-chain escrow.",
+      "One 12-word recovery phrase for ETH and USDC (Sepolia), SOL (devnet) and BTC (signet). Keys stay in the browser.",
+      "Every payment needs a passkey or 6-digit PIN checked by the server, so a stolen session can't move money.",
+      "Solidity (Foundry) and Rust (Anchor) contracts: escrow, tips, paid posts, .korra usernames and a Uniswap V2-style swap on Sepolia and Solana devnet.",
     ],
-    metrics: ["Live Tracking", "Admin Controls", "Production Use"],
-    challenges: [
-      "Making status updates feel live without over-polling the database",
-      "Balancing responsiveness for customers against server load",
-      "Structuring order data in MySQL for fast lookups at scale",
+    metrics: ["1,500+ automated tests", "Test networks only", "Not audited yet"],
+  },
+  {
+    id: "beryl",
+    title: "Beryl",
+    summary:
+      "A social app with chats, calls, status and communities, sharing one codebase with BitKorra.",
+    description:
+      "A social app with chats, calls, status and communities, sharing one codebase with BitKorra.",
+    stack: ["Next.js", "TypeScript", "MongoDB", "WebRTC"],
+    links: [
+      { label: "Live demo", href: "https://berylchat.vercel.app" },
+      { label: "GitHub", href: "https://github.com/avidevstudios/beryl-app" },
     ],
-    learned: [
-      "Learned to optimize read-heavy MySQL queries for a customer-facing lookup feature.",
-      "Improved my sense for when polling is 'good enough' versus needing sockets.",
-    ],
+    image: "/images/beryl-chat.webp",
+    overview:
+      "Beryl is a social app with chats, voice notes, calls, status updates, a video feed called Channels, and Communities. It shares one codebase with BitKorra but runs on its own site, so a bug in the social app can never reach anyone's wallet.",
   },
   {
     id: "fashion-platform",
     title: "Fashion Commerce & Booking",
+    summary:
+      "An online shop and styling-consultation booking site with Stripe payments, wallet refunds and a self-serve admin.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Stripe"],
     description:
       "Built a full e-commerce and consultation-booking platform with wallet refunds and an admin panel the client can manage without code changes.",
-    links: [{ label: "Visit Site", href: "https://favyatelier.com" }],
-    href: "https://favyatelier.com",
+    links: [{ label: "Live demo", href: "https://favyatelier.com" }],
     image: "/images/fashion-platform.png",
     gallery: [
       "/images/fashion-shop.png",
@@ -85,39 +111,9 @@ export const projects = [
     ],
   },
   {
-    id: "chat-app",
-    title: "Real-Time Chat App",
-    stack: ["React", "Socket.io", "Node.js", "WebRTC"],
-    description:
-      "Built a Slack-inspired messaging app with channels, groups, real-time chat, and voice/video calling powered by WebRTC signaling.",
-    links: [
-      { label: "Visit Site", href: "https://vanessa-chat-app.netlify.app/" },
-    ],
-    href: "https://vanessa-chat-app.netlify.app/",
-    image: "/images/chat-app.png",
-    overview:
-      "A Slack-style messaging app built to explore real-time communication at the protocol level, channels, group messaging, and live chat over Socket.io, plus peer-to-peer voice and video calls using WebRTC. I built it to get hands-on with signaling and real-time state sync, which don't come up in typical CRUD app work.",
-    features: [
-      "Channels and group messaging",
-      "Real-time chat via Socket.io",
-      "Voice and video calling",
-      "WebRTC peer connection signaling",
-      "Presence and reconnect handling",
-    ],
-    metrics: ["Real-time Messaging", "Voice & Video", "WebRTC Signaling"],
-    challenges: [
-      "Coordinating peer connections through the signaling server",
-      "Handling users joining, leaving, and reconnecting without dropping calls",
-      "Keeping message state in sync across multiple channels in real time",
-    ],
-    learned: [
-      "Learned WebRTC signaling and peer connection lifecycle in depth.",
-      "Improved my handling of real-time reconnect edge cases.",
-    ],
-  },
-  {
     id: "kanban",
     title: "Real-Time Kanban Board",
+    summary: "A Trello-style task board with drag-and-drop, JWT login and live multi-user sync.",
     stack: ["React", "Socket.io", "JWT", "Node.js"],
     description:
       "Built a Trello-style task board with drag-and-drop, JWT authentication, and live multi-user synchronization.",
@@ -145,16 +141,12 @@ export const projects = [
   {
     id: "booking",
     title: "Appointment Booking Platform",
+    summary:
+      "A multi-tenant booking platform that keeps availability up to date and sends a Telegram alert for every new booking.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Telegram Bot API"],
     description:
       "Built a multi-tenant booking platform with an auto-updating availability engine and instant Telegram alerts for every new booking.",
-    links: [
-      {
-        label: "Visit Site",
-        href: "https://vanessa-appointmentbooking.netlify.app/",
-      },
-    ],
-    href: "https://vanessa-appointmentbooking.netlify.app/",
+    links: [{ label: "Live demo", href: "https://vanessa-appointmentbooking.netlify.app/" }],
     image: "/images/booking.png",
     overview:
       "To reduce ongoing developer involvement, I built a self-service admin dashboard that enables staff to manage products, bookings, orders, site colors, typography, and other content without modifying code or requiring developer assistance.",
@@ -179,15 +171,14 @@ export const projects = [
   {
     id: "ai-resume-builder",
     title: "AI Resume Builder",
+    summary:
+      "Paste rough career notes and get back a clean, ATS-safe resume as a typeset PDF.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Clerk", "PDFKit"],
     description:
-      "Built an AI-powered resume builder that turns pasted career notes into a structured, typeset resume, rewritten by an LLM into clean, ATS-safe bullets and exported as a styled PDF.",
-    links: [{ label: "Visit Site", href: "https://avi-ai-resume-builder.vercel.app" }],
-    href: "https://avi-ai-resume-builder.vercel.app",
-    gallery: [
-      "/images/ai-resume-landing.png",
-      "/images/ai-resume-history.png",
-    ],
+      "Built a resume builder that turns pasted career notes into a structured, typeset resume, rewritten by an LLM into clean, ATS-safe bullets and exported as a styled PDF.",
+    links: [{ label: "Live demo", href: "https://avi-ai-resume-builder.vercel.app" }],
+    image: "/images/ai-resume-landing.png",
+    gallery: ["/images/ai-resume-history.png"],
     overview:
       "Most resume builders make people manually format every line. This one takes the opposite approach. Paste in a rough LinkedIn export, an old resume, or just freeform notes, and an LLM extracts and rewrites the content into structured, ATS-optimized bullets, preserving every fact exactly as given while never inventing metrics. The result is stored in Postgres via Prisma, editable through a live preview, and exportable as a typeset PDF with a consistent color system shared between the web preview and the PDF itself.",
     features: [
@@ -207,5 +198,14 @@ export const projects = [
       "Learned to write system prompts that reliably separate 'rewriting' from 'inventing' for factual documents.",
       "Got hands-on with server-side PDF generation and its quirks inside a Next.js deployment.",
     ],
+  },
+  {
+    id: "quartway",
+    title: "Quartway",
+    summary: "A courier and shipment tracking site built for a client.",
+    description: "A courier and shipment tracking site built for a client.",
+    stack: ["React", "Node.js"],
+    links: [{ label: "Live demo", href: "https://quartway.com" }],
+    image: "/images/quartway.webp",
   },
 ];

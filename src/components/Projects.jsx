@@ -1,33 +1,66 @@
 import { Link } from "react-router-dom";
 import { projects } from "../data/content";
 
-function ProjectRow({ project }) {
+function ProjectLinks({ project }) {
   return (
-    <Link id={project.id} className="project-row" to={`/projects/${project.id}`}>
-      <div className="project-head">
-        <span className="project-title font-display">{project.title}</span>
-        <span className="project-arrow">↗</span>
+    <div className="card-links">
+      {project.links?.map((l) => (
+        <a key={l.href + l.label} href={l.href} target="_blank" rel="noreferrer">
+          {l.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+      <Link to={`/projects/${project.id}`} className="card-more">
+        Details <span aria-hidden="true">→</span>
+      </Link>
+    </div>
+  );
+}
+
+function Stack({ items, max }) {
+  if (!items?.length) return null;
+  const shown = max ? items.slice(0, max) : items;
+  return <p className="card-stack">{shown.join(" · ")}</p>;
+}
+
+function ProjectCard({ project, index }) {
+  const num = String(index + 1).padStart(2, "0");
+  const featured = project.featured;
+  return (
+    <article id={project.id} className={`project-card${featured ? " is-featured" : ""}`}>
+      <div className="card-text">
+        <p className="card-label">
+          {num} / {featured ? "Featured project" : "Project"}
+        </p>
+        <h3 className="card-title font-display">
+          <Link to={`/projects/${project.id}`}>{project.title}</Link>
+        </h3>
+        <p className="card-line">{project.summary}</p>
+        <Stack items={project.stack} max={featured ? undefined : 4} />
+        {featured && project.metrics?.length > 0 && (
+          <p className="featured-note">{project.metrics.join(". ")}.</p>
+        )}
+        <ProjectLinks project={project} />
       </div>
-
-      {project.domain && <p className="project-domain">{project.domain}</p>}
-
-      <p className="project-desc">{project.description}</p>
-
-      {project.stack?.length > 0 && (
-        <p className="project-stack">{project.stack.join(" • ")}</p>
+      {project.image && (
+        <Link to={`/projects/${project.id}`} className="frame card-frame" tabIndex={-1}>
+          <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+        </Link>
       )}
-    </Link>
+    </article>
   );
 }
 
 export default function Projects() {
+  const ordered = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)];
   return (
-    <section className="projects wrap">
-      <h2 className="projects-title font-display">Projects</h2>
-      <hr className="projects-rule" />
-      {projects.map((p) => (
-        <ProjectRow key={p.id} project={p} />
-      ))}
+    <section id="work" className="work wrap">
+      <h2 className="section-title font-display">Selected work</h2>
+
+      <div className="card-list">
+        {ordered.map((p, i) => (
+          <ProjectCard key={p.id} project={p} index={i} />
+        ))}
+      </div>
     </section>
   );
 }

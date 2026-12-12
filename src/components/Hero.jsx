@@ -3,35 +3,38 @@ import { profile } from "../data/content";
 export default function Hero() {
   return (
     <section id="top" className="hero wrap">
-      <h1 className="hero-name font-display">{profile.name}.</h1>
-      <p className="hero-role">{profile.role}</p>
+      <p className="eyebrow">{profile.label}</p>
 
-      <p className="hero-creator">{profile.heroTagline}</p>
+      <h1 className="hero-title font-display">
+        {profile.headline[0]}
+        <br />
+        {profile.headline[1]}
+      </h1>
 
-      <div className="hero-socials">
-        {profile.socials.map((s, i) => (
-          <span key={s.label}>
+      <p className="hero-intro">{profile.intro}</p>
+
+      <div className="hero-actions">
+        <a href="#work" className="btn btn-gold">
+          View projects <span aria-hidden="true">↗</span>
+        </a>
+        <a href={profile.resumeUrl} download className="btn btn-outline">
+          Download résumé <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <ul className="hero-links">
+        {profile.socials.map((s) => (
+          <li key={s.label}>
             <a
               href={s.href}
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
             >
-              {s.label}
+              {s.label} <span aria-hidden="true">↗</span>
             </a>
-            {i < profile.socials.length - 1 ? <span> · </span> : null}
-          </span>
+          </li>
         ))}
-      </div>
-
-      <div className="hero-actions">
-        <a href={profile.resumeUrl} download className="btn-resume">
-          Download résumé ↓
-        </a>
-
-        <a href="#projects" className="btn-projects">
-          View Projects <span className="arrow-bounce">↓</span>
-        </a>
-      </div>
+      </ul>
     </section>
   );
 }
