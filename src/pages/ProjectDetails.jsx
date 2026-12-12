@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { projects } from "../data/content";
+import Arrow from "../components/Arrow";
 
 /** A direct .mp4 plays in a video tag; YouTube and Vimeo links become their embed players. */
 function ProjectVideo({ url, title }) {
@@ -47,7 +48,7 @@ export default function ProjectDetails() {
   if (!project) {
     return (
       <main className="project-details wrap">
-        <Link className="detail-back" to="/#work">← All work</Link>
+        <Link className="detail-back" to="/#work"><Arrow dir="left" /> All work</Link>
         <h1 className="detail-title font-display">No project at this address.</h1>
         <p className="detail-summary">
           The link may point to a project I've removed or renamed. Every current project is listed
@@ -59,7 +60,7 @@ export default function ProjectDetails() {
 
   return (
     <main className="project-details wrap">
-      <Link className="detail-back" to="/#work">← All work</Link>
+      <Link className="detail-back" to="/#work"><Arrow dir="left" /> All work</Link>
 
       <h1 className="detail-title font-display">{project.title}</h1>
       <p className="detail-summary">{project.description}</p>
@@ -75,7 +76,7 @@ export default function ProjectDetails() {
               rel="noreferrer"
               className={`btn ${i === 0 ? "btn-gold" : "btn-outline"}`}
             >
-              {l.label} <span aria-hidden="true">↗</span>
+              {l.label} <Arrow />
             </a>
           ))}
         </div>

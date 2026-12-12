@@ -128,65 +128,45 @@ export default function Spotify() {
   if (data === null) return null;
 
   const isPlaying = data.isPlaying;
+  // A track can be loaded but paused: the card still shows it, with the bars still.
+  const hasTrack = Boolean(data.title);
 
   return (
     <>
       <section className="wrap spotify-section">
-        {isPlaying ? (
+        {hasTrack ? (
           <div
-            className="spotify-mini-card is-clickable"
+            className={`spotify-mini-card is-clickable${isPlaying ? "" : " is-paused"}`}
             onClick={() => setOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setOpen(true);
+              }
+            }}
             role="button"
             tabIndex={0}
+            aria-label={`Now playing: ${data.title} by ${data.artist}. Open details`}
           >
+            {data.albumImageUrl ? (
+              <img src={data.albumImageUrl} alt="" className="spotify-mini-cover" />
+            ) : (
+              <span className="spotify-mini-cover" aria-hidden="true" />
+            )}
+
             <div className="spotify-mini-text">
               <p className="spotify-mini-label">I'm currently listening to</p>
-              <p className="spotify-mini-song">
-                {data.title} <span className="spotify-dash">-</span>{" "}
-                {data.artist}
+              <p className="spotify-mini-song" title={`${data.title} - ${data.artist}`}>
+                {data.title}
               </p>
               <p className="spotify-mini-platform">Spotify</p>
             </div>
 
-            <div
-              className="spotify-mini-links"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <a
-                href={data.links.youtubeMusic}
-                target="_blank"
-                rel="noreferrer"
-                title="Play on YouTube Music"
-                aria-label={`Play ${data.title} on YouTube Music`}
-                className="icon-btn"
-              >
-                <IconYouTube />
-              </a>
-              <a
-                href={data.links.spotify}
-                target="_blank"
-                rel="noreferrer"
-                title="Play on Spotify"
-                aria-label={`Play ${data.title} on Spotify`}
-                className="icon-btn"
-              >
-                <IconSpotify />
-              </a>
-              <a
-                href={data.links.appleMusic}
-                target="_blank"
-                rel="noreferrer"
-                title="Play on Apple Music"
-                aria-label={`Play ${data.title} on Apple Music`}
-                className="icon-btn"
-              >
-                <IconAppleMusic gradientId="apple-music-gradient-mini" />
-              </a>
-            </div>
+            <EqBars className="spotify-eq" />
 
             <img
-              src="/images/spongebob-listening.gif"
-              alt="Listening SpongeBob"
+              src={isPlaying ? "/images/spongebob-listening.gif" : "/images/spongebob-sleeping.gif"}
+              alt=""
               className="spotify-mini-gif"
             />
           </div>
@@ -199,14 +179,14 @@ export default function Spotify() {
             </p>
             <img
               src="/images/spongebob-sleeping.gif"
-              alt="Sleeping SpongeBob"
+              alt=""
               className="spotify-gif"
             />
           </div>
         )}
       </section>
 
-      {open && isPlaying && (
+      {open && hasTrack && (
         <div className="np-modal-backdrop" onClick={() => setOpen(false)}>
           <div className="np-modal" onClick={(e) => e.stopPropagation()}>
             <button

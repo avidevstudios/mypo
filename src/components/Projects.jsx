@@ -1,16 +1,17 @@
 import { Link } from "react-router-dom";
 import { projects } from "../data/content";
+import Arrow from "./Arrow";
 
 function ProjectLinks({ project }) {
   return (
     <div className="card-links">
       {project.links?.map((l) => (
         <a key={l.href + l.label} href={l.href} target="_blank" rel="noreferrer">
-          {l.label} <span aria-hidden="true">↗</span>
+          {l.label} <Arrow />
         </a>
       ))}
       <Link to={`/projects/${project.id}`} className="card-more">
-        Details <span aria-hidden="true">→</span>
+        Details <Arrow dir="right" />
       </Link>
     </div>
   );

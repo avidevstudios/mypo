@@ -1,4 +1,5 @@
 import { profile } from "../data/content";
+import Arrow from "./Arrow";
 
 export default function Hero() {
   return (
@@ -15,10 +16,10 @@ export default function Hero() {
 
       <div className="hero-actions">
         <a href="#work" className="btn btn-gold">
-          View projects <span aria-hidden="true">↗</span>
+          View projects <Arrow />
         </a>
         <a href={profile.resumeUrl} download className="btn btn-outline">
-          Download résumé <span aria-hidden="true">↓</span>
+          Download résumé <Arrow dir="down" />
         </a>
       </div>
 
@@ -30,7 +31,7 @@ export default function Hero() {
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
             >
-              {s.label} <span aria-hidden="true">↗</span>
+              {s.label} <Arrow />
             </a>
           </li>
         ))}
