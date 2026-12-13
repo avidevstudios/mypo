@@ -111,6 +111,22 @@ export const projects = [
     ],
   },
   {
+    id: "delux-tech-gadget",
+    title: "Delux Tech Gadget",
+    summary:
+      "An online gadget store with Flutterwave checkout, order tracking and a full admin panel.",
+    description:
+      "An online gadget store with Flutterwave checkout, order tracking and a full admin panel.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Flutterwave", "Clerk"],
+    links: [
+      { label: "Live demo", href: "https://deluxtechgadget.vercel.app" },
+      { label: "GitHub", href: "https://github.com/avidevstudios/gadget-store" },
+    ],
+    image: "/images/delux-tech-gadget.webp",
+    overview:
+      "Delux Tech Gadget is an online store for phones, laptops, cameras and more. Customers pay with Flutterwave and can track an order by its reference without signing in. Staff manage products, orders and site content from a separate admin panel, and every new order sends a Telegram alert. The site opens in dark mode, with a switch for light mode.",
+  },
+  {
     id: "kanban",
     title: "Real-Time Kanban Board",
     summary: "A Trello-style task board with drag-and-drop, JWT login and live multi-user sync.",
