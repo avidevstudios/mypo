@@ -23,8 +23,13 @@ function ProjectVideo({ url, title }) {
   );
 }
 
-// Old project URLs that were renamed, so shared links still land somewhere.
-const renamed = { "beryl-bitkorra": "bitkorra", "chat-app": "beryl" };
+// Old project URLs that were renamed or replaced, so shared links still land somewhere.
+const renamed = {
+  "beryl-bitkorra": "bitkorra",
+  "chat-app": "beryl",
+  kanban: "prodlabby",
+  booking: "prodlabby",
+};
 
 function List({ title, items }) {
   if (!items?.length) return null;
@@ -62,7 +67,10 @@ export default function ProjectDetails() {
     <main className="project-details wrap">
       <Link className="detail-back" to="/#work"><Arrow dir="left" /> All work</Link>
 
-      <h1 className="detail-title font-display">{project.title}</h1>
+      <h1 className="detail-title font-display">
+        {project.title}
+        {project.status && <span className="status-tag">{project.status}</span>}
+      </h1>
       <p className="detail-summary">{project.description}</p>
       <p className="card-stack">{project.stack.join(" · ")}</p>
 
@@ -110,7 +118,8 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      <List title="What it does" items={project.features} />
+      <List title={project.featuresTitle || "What it does"} items={project.features} />
+      <List title="How it's built" items={project.built} />
 
       {project.gallery?.length > 0 && (
         <div className="detail-section">

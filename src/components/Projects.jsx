@@ -34,8 +34,9 @@ function ProjectCard({ project, index }) {
         </p>
         <h3 className="card-title font-display">
           <Link to={`/projects/${project.id}`}>{project.title}</Link>
+          {project.status && <span className="status-tag">{project.status}</span>}
         </h3>
-        <p className="card-line">{project.summary}</p>
+        <p className={`card-line${project.status ? " is-full" : ""}`}>{project.summary}</p>
         <Stack items={project.stack} max={featured ? undefined : 4} />
         {featured && project.metrics?.length > 0 && (
           <p className="featured-note">{project.metrics.join(". ")}.</p>

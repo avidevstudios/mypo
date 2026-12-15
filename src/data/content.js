@@ -25,6 +25,7 @@ export const profile = {
 //PROJECTS//
 // summary: the one line shown on cards. description: the longer line on the details page.
 // links: shown on cards and the details page, in order.
+// status: small tag next to the title, for projects that are not live yet.
 export const projects = [
   {
     id: "bitkorra",
@@ -127,61 +128,38 @@ export const projects = [
       "Delux Tech Gadget is an online store for phones, laptops, cameras and more. Customers pay with Flutterwave and can track an order by its reference without signing in. Staff manage products, orders and site content from a separate admin panel, and every new order sends a Telegram alert. The site opens in dark mode, with a switch for light mode.",
   },
   {
-    id: "kanban",
-    title: "Real-Time Kanban Board",
-    summary: "A Trello-style task board with drag-and-drop, JWT login and live multi-user sync.",
-    stack: ["React", "Socket.io", "JWT", "Node.js"],
-    description:
-      "Built a Trello-style task board with drag-and-drop, JWT authentication, and live multi-user synchronization.",
-    image: "/images/kanban.png",
-    overview:
-      "A Trello-style task board for teams that need live multi-user collaboration, drag-and-drop task management where changes from one user appear instantly for everyone else on the board. I built it to practice real-time state synchronization across multiple connected clients, secured with JWT authentication.",
-    features: [
-      "Drag-and-drop task board",
-      "Live multi-user sync via Socket.io",
-      "JWT-based authentication",
-      "Multiple boards and columns",
-      "Instant updates across clients",
-    ],
-    metrics: ["Real-time Sync", "JWT Auth", "Multi-user Boards"],
-    challenges: [
-      "Avoiding conflicting updates when two users moved cards at the same time",
-      "Keeping board state consistent across all connected clients",
-      "Securing socket connections with JWT without adding noticeable latency",
-    ],
-    learned: [
-      "Improved WebSocket state management for concurrent multi-user actions.",
-      "Learned to secure real-time connections with token-based auth.",
-    ],
-  },
-  {
-    id: "booking",
-    title: "Appointment Booking Platform",
+    id: "prodlabby",
+    title: "ProdLabby",
+    status: "In development",
     summary:
-      "A multi-tenant booking platform that keeps availability up to date and sends a Telegram alert for every new booking.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Telegram Bot API"],
+      "A free all-in-one app for small businesses: online booking with your own link, clients, Kanban, QR codes and digital cards, installed as an app on the phone.",
     description:
-      "Built a multi-tenant booking platform with an auto-updating availability engine and instant Telegram alerts for every new booking.",
-    links: [{ label: "Live demo", href: "https://vanessa-appointmentbooking.netlify.app/" }],
-    image: "/images/booking.png",
+      "A free all-in-one app for small businesses: online booking with your own link, clients, Kanban, QR codes and digital cards, installed as an app on the phone.",
+    stack: ["Go", "PostgreSQL", "Redis", "Next.js", "TypeScript", "PWA"],
+    // After launch, add: links: [{ label: "Live demo", href: "https://prodlabby.com" }],
+    image: "/images/prodlabby.webp",
+    gallery: [
+      "/images/prodlabby-home.webp",
+      "/images/prodlabby-schedule.webp",
+      "/images/prodlabby-booking.webp",
+    ],
+    phoneGallery: true,
     overview:
-      "To reduce ongoing developer involvement, I built a self-service admin dashboard that enables staff to manage products, bookings, orders, site colors, typography, and other content without modifying code or requiring developer assistance.",
+      "ProdLabby puts the daily admin of a small business in one app. The owner installs it on a phone or computer. Their customers book on a public web page, with no install and no account. Sign-in, the install flow and the app shell are built. Booking comes next, then clients, QR codes and cards, and Kanban. The screens on this page are the designs I'm building from.",
+    featuresTitle: "Key features",
     features: [
-      "Multi-tenant architecture",
-      "Automatic availability engine",
-      "Telegram booking notifications",
-      "Admin dashboard per business",
-      "Customer booking calendar",
+      "A booking link for each business, with themes such as Classic, Floral and Christmas.",
+      "A schedule that adjusts itself. When a customer books, that time stops showing as free.",
+      "A client list filled in from bookings, with contact details, notes and past visits.",
+      "Kanban boards for day-to-day tasks.",
+      "QR codes for booking pages and links, and digital business cards to share.",
+      "Sign-in with Google or a six-digit code sent by email.",
     ],
-    metrics: ["Multi-tenant", "Auto Availability", "Instant Alerts"],
-    challenges: [
-      "Isolating each business's schedule and data while sharing one system",
-      "Auto-updating availability without double-booking conflicts",
-      "Keeping Telegram notifications reliable under concurrent bookings",
-    ],
-    learned: [
-      "Learned to isolate tenant data while keeping the scheduling engine reusable.",
-      "Improved my approach to state management for real-time availability updates.",
+    built: [
+      "The API is written in Go. Session tokens are stored only as hashes, every request that changes data is checked for CSRF, and sign-in has rate limits.",
+      "PostgreSQL holds accounts, sessions and sign-in codes.",
+      "Redis holds the rate limit counters and the short-lived state for Google sign-in.",
+      "The web app is a Next.js PWA, set up to run on Cloudflare Workers.",
     ],
   },
   {
