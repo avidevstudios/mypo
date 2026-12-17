@@ -350,7 +350,7 @@ button:focus-visible {
   overflow: visible;
 }
 
-/* "In development" next to a project title */
+/* Status tag next to a project title, e.g. "Live" */
 .status-tag {
   display: inline-block;
   margin-left: 0.9rem;

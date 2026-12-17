@@ -72,7 +72,7 @@ export default function ProjectDetails() {
         {project.status && <span className="status-tag">{project.status}</span>}
       </h1>
       <p className="detail-summary">{project.description}</p>
-      <p className="card-stack">{project.stack.join(" · ")}</p>
+      <p className="card-stack">{(project.detailStack ?? project.stack).join(" · ")}</p>
 
       {project.links?.length > 0 && (
         <div className="detail-actions">

@@ -25,7 +25,8 @@ export const profile = {
 //PROJECTS//
 // summary: the one line shown on cards. description: the longer line on the details page.
 // links: shown on cards and the details page, in order.
-// status: small tag next to the title, for projects that are not live yet.
+// status: small tag next to the title.
+// stackMax: how many stack items a non-featured card shows (default 4). detailStack: a longer list for the details page.
 export const projects = [
   {
     id: "bitkorra",
@@ -130,36 +131,57 @@ export const projects = [
   {
     id: "prodlabby",
     title: "ProdLabby",
-    status: "In development",
+    status: "Live",
     summary:
-      "A free all-in-one app for small businesses: online booking with your own link, clients, Kanban, QR codes and digital cards, installed as an app on the phone.",
+      "A free all-in-one app for small businesses: online booking with your own link, client CRM, tasks, QR codes and a digital card designer, installed as an app on the phone.",
     description:
-      "A free all-in-one app for small businesses: online booking with your own link, clients, Kanban, QR codes and digital cards, installed as an app on the phone.",
-    stack: ["Go", "PostgreSQL", "Redis", "Next.js", "TypeScript", "PWA"],
-    // After launch, add: links: [{ label: "Live demo", href: "https://prodlabby.com" }],
+      "A free all-in-one app for small businesses: online booking with your own link, client CRM, tasks, QR codes and a digital card designer, installed as an app on the phone.",
+    stack: ["Go", "PostgreSQL", "Redis", "Next.js", "TypeScript", "Cloudflare"],
+    stackMax: 6,
+    detailStack: [
+      "Go",
+      "chi",
+      "sqlc",
+      "PostgreSQL",
+      "Neon",
+      "Redis",
+      "Upstash",
+      "Next.js",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Resend",
+      "Web Push",
+      "PWA",
+    ],
+    links: [{ label: "Visit", href: "https://prodlabby.com" }],
     image: "/images/prodlabby.webp",
     gallery: [
+      "/images/prodlabby-tools.webp",
+      "/images/prodlabby-themes.webp",
       "/images/prodlabby-home.webp",
       "/images/prodlabby-schedule.webp",
       "/images/prodlabby-booking.webp",
     ],
     phoneGallery: true,
     overview:
-      "ProdLabby puts the daily admin of a small business in one app. The owner installs it on a phone or computer. Their customers book on a public web page, with no install and no account. Sign-in, the install flow and the app shell are built. Booking comes next, then clients, QR codes and cards, and Kanban. The screens on this page are the designs I'm building from.",
+      "ProdLabby puts the daily admin of a small business in one app. The owner installs it on a phone or computer. Their customers book on a public web page, with no install and no account. It's live at prodlabby.com and free to use.",
     featuresTitle: "Key features",
     features: [
-      "A booking link for each business, with themes such as Classic, Floral and Christmas.",
-      "A schedule that adjusts itself. When a customer books, that time stops showing as free.",
-      "A client list filled in from bookings, with contact details, notes and past visits.",
-      "Kanban boards for day-to-day tasks.",
-      "QR codes for booking pages and links, and digital business cards to share.",
-      "Sign-in with Google or a six-digit code sent by email.",
+      "Booking pages with 6 themes and smart availability.",
+      "Confirmation and reminder emails, with links to cancel or reschedule.",
+      "A client CRM with tags, a timeline, follow-ups and birthdays, quick WhatsApp and email messages, a win-back list, and CSV import and export.",
+      "Kanban tasks with drag and drop.",
+      "QR codes for your link, menu or Wi-Fi.",
+      "A digital card designer with a flip view, templates, fonts and colours, and a print-ready PDF.",
+      "In-app and push notifications.",
+      "Sign-in with Google or a code sent by email.",
     ],
     built: [
-      "The API is written in Go. Session tokens are stored only as hashes, every request that changes data is checked for CSRF, and sign-in has rate limits.",
-      "PostgreSQL holds accounts, sessions and sign-in codes.",
-      "Redis holds the rate limit counters and the short-lived state for Google sign-in.",
-      "The web app is a Next.js PWA, set up to run on Cloudflare Workers.",
+      "The API is written in Go and runs on Render. Session tokens are stored only as hashes, every request that changes data is checked for CSRF, and sign-in has rate limits and Cloudflare Turnstile.",
+      "PostgreSQL on Neon holds the business data.",
+      "Redis on Upstash holds the rate limit counters and other short-lived state.",
+      "The web app is a Next.js PWA running on Cloudflare Workers.",
+      "190+ tests cover the web app, and the API has its own tests.",
     ],
   },
   {
